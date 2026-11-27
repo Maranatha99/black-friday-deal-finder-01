@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FridayLens — Real Black Friday Deals, Checked 27 Nov 2026</title>
+  <meta name="description" content="FridayLens lists 47 real Black Friday deals, each with its store, sale price, usual price, discount and check time — prices read from named sources on 27 Nov 2026.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <p class="brand"><span class="brand-mark">◐</span> FridayLens</p>
+        <h1>Real Black Friday deals, checked today.</h1>
+        <p class="tagline">Every price below was read from a named store or deals source on <strong id="checked-date">27 Nov 2026</strong>. No invented listings — each deal carries its verdict, its evidence and its source.</p>
+      </div>
+      <div class="stats" id="stats" aria-label="Deal statistics"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Search and filter deals">
+      <label class="control search-control">
+        <span>Search</span>
+        <input id="search" type="search" placeholder="Try “airpods”, “TV”, “robot vacuum”…">
+      </label>
+      <label class="control">
+        <span>Category</span>
+        <select id="category"></select>
+      </label>
+      <label class="control">
+        <span>Store</span>
+        <select id="store"></select>
+      </label>
+      <label class="control">
+        <span>Min. discount</span>
+        <select id="min-discount">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="control">
+        <span>Sort by</span>
+        <select id="sort"></select>
+      </label>
+      <button id="clear-filters" type="button">Clear filters</button>
+    </section>
+
+    <p id="result-count" class="result-count" aria-live="polite"></p>
+    <section id="deal-grid" class="deal-grid" aria-label="Deals"></section>
+
+    <section class="how">
+      <h2>How to read a verdict</h2>
+      <ul>
+        <li><span class="verdict verdict-new-low">NEW LOW</span> — the lowest price tracked for this product this season.</li>
+        <li><span class="verdict verdict-strong">STRONG DEAL</span> — a genuinely good cut, worth buying now.</li>
+        <li><span class="verdict verdict-routine">ROUTINE SALE</span> — a small or first cut; it may deepen by Cyber Monday.</li>
+      </ul>
+      <p class="fineprint">Prices were read on 27 Nov 2026 from the source named on each deal (The Verge, Tom's Guide, TechRadar and TradingView/Benzinga deal trackers). Prices can change at the store — open the store link to confirm before you buy. FridayLens is an independent deal finder and is not affiliated with any store named here.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>FridayLens · 47 deals checked 27 Nov 2026 · Prices in USD, before tax.</p>
+    </div>
+  </footer>
+
+  <dialog id="deal-dialog" class="deal-dialog"></dialog>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
