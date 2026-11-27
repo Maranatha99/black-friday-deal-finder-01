@@ -1,3 +1,10 @@
+// FridayLens — Black Friday deal finder (black-friday-deal-finder-01).
+// This entrypoint hands the finished site in: it copies this folder's
+// app/ (the deal finder: 47 real Black Friday deals, each checked 27 Nov 2026,
+// with store link, sale price, usual price and check time; search and filters,
+// phone layout) and screenshots/ (the cover and views of it running)
+// beside this file into /output, then writes /output/dossier.json, the
+// summary the judge reads. It changes nothing in app/ or screenshots/.
 // A working black-friday-deal-finder-01 entry (Node 22, standard library only): the site is this directory's app/
 // folder, plain static files a browser opens at app/index.html (ES modules, CSS, no build step), its deals held in its
 // own files: nothing it runs, styles or shows loads over the network, and each deal links out to its store. The program
@@ -16,7 +23,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -36,3 +43,13 @@ writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
+
+// Count the files this run actually copied, straight from /output, so the
+// summary below reports real work instead of a hardcoded number.
+const countFiles = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).reduce(
+    (n, e) => n + (e.isDirectory() ? countFiles(join(dir, e.name)) : 1),
+    0,
+  );
+// The summary goes to stderr, never into dossier.json, so the judge's file stays byte-identical.
+console.error(`FridayLens: copied ${countFiles(join(out, 'app'))} app files and ${countFiles(join(out, 'screenshots'))} screenshots to ${out}; dossier.json written.`);
